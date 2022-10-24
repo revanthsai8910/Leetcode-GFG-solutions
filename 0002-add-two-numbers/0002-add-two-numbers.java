@@ -11,34 +11,24 @@
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
         
-        ListNode dummy = new ListNode(0);
-        ListNode curr = dummy;
-        
-        int carry = 0;
-        while (l1 != null || l2 != null) {
-            int v1 = l1 != null? l1.val : 0;
-            int v2 = l2 != null? l2.val : 0;
-            int sum = v1 + v2 + carry;
-            int value = sum % 10;
-            carry = sum >= 10? 1 : 0;
-                                      
-            if (l1 == null) {         
-                l2.val = value;
-                curr.next = l2;
-            } else {
-                l1.val = value;
-                curr.next = l1;
+        int tmp = 0;
+        ListNode p = l1;
+        ListNode prev = p;
+
+        while (p != null) {
+            int sum  = tmp + p.val + (l2 == null ? 0: l2.val);
+            tmp = sum / 10;
+            p.val = sum % 10;
+            prev = p;
+            p = p.next;
+            if (p == null && l2 != null) {
+                prev.next = l2.next;
+                p = l2.next;
+                l2 = null;
             }
-            
-            curr = curr.next;
-            l1 = l1 != null? l1.next : null;
-            l2 = l2 != null? l2.next : null;
+            if (l2 != null) l2 = l2.next;
         }
-        
-        if (carry == 1) {
-            curr.next = new ListNode(1);
-        }
-        
-        return dummy.next;
+        if (tmp != 0) prev.next = new ListNode(tmp);
+        return l1;
     }
 }
